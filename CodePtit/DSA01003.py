@@ -1,24 +1,23 @@
-t = int(input())
+import sys
+
+a = list(map(int, sys.stdin.read().split()))
+t = a[0]
+pos = 1
+
 for _ in range(t):
-    n = int(input())
-    a = list(map(int, input().split()))
+    n = a[pos]
+    b = a[pos + 1:pos + n + 1]
+    pos += n + 1
 
     i = n - 2
-    while i >= 0 and a[i] >= a[i + 1]:
+    while i >= 0 and b[i] > b[i + 1]:
         i -= 1
 
-    if i < 0:
-        a.reverse()
-    else:
+    if i >= 0:
         j = n - 1
-        while a[j] <= a[i]:
+        while b[j] < b[i]:
             j -= 1
-        a[i], a[j] = a[j], a[i]
-        trai = i + 1
-        phai = n - 1
-        while trai < phai:
-            a[trai], a[phai] = a[phai], a[trai]
-            trai += 1
-            phai -= 1
+        b[i], b[j] = b[j], b[i]
 
-    print(*a)
+    b[i + 1:] = b[i + 1:][::-1]
+    print(*b)
