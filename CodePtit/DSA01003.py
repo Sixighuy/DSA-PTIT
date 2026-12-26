@@ -1,19 +1,24 @@
-import math
-from itertools import combinations
-def is_prime(num):
-    if num < 2: return False
+t = int(input())
+for _ in range(t):
+    n = int(input())
+    a = list(map(int, input().split()))
+
+    i = n - 2
+    while i >= 0 and a[i] >= a[i + 1]:
+        i -= 1
+
+    if i < 0:
+        a.reverse()
     else:
-        for i in range(2,int(math.sqrt(num)) + 1):
-            if num % i == 0:return False
-    return True
-n, k = map(int,input().split())
-x = []
-for i in range(n):
-    i = i + 1
-    x.append(str(i))
-stt = 0
-for p in combinations(x,k):
-    stt +=1
-    if is_prime(stt):
-        s = " ".join(p)
-        print(f"{stt}: {s}" )        
+        j = n - 1
+        while a[j] <= a[i]:
+            j -= 1
+        a[i], a[j] = a[j], a[i]
+        trai = i + 1
+        phai = n - 1
+        while trai < phai:
+            a[trai], a[phai] = a[phai], a[trai]
+            trai += 1
+            phai -= 1
+
+    print(*a)
