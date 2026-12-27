@@ -1,11 +1,10 @@
-from itertools import permutations
-n, a = map(int,input().split())
-x =[]
-i = 0
-for _ in range(n):
-    i = i + 1
-    if i != a:
-        x.append(str(i))
-for p in permutations(x):
-    s =" ".join(p)
-    print(str(a) + " " + s)
+t = int(input())
+for _ in range(t):
+    gray = input().strip()
+    nhiphan = gray[0]
+    for i in range(1,len(gray)):
+        if gray[i] == nhiphan[i-1]:
+            nhiphan+="0"
+        else:
+            nhiphan+="1"
+    print(nhiphan)
